@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous"> {% endcomment %}
+    <link rel="stylesheet" href="/static/cssQuan/bootstrap.min.css">    
+        <link rel="stylesheet" href="/static/css/style.css">
+        <link rel="shortcut icon" href="/static/images/favicon.png" />
+    </head>
+    <style>
+        /* Định kiểu cho video nền */
+        .video-background {
+            position: fixed;
+            top: 0; /* Điều chỉnh để video bắt đầu dưới thanh navbar */
+            left: 0;
+            width: 100%;
+            height: calc(100% - 20px); /* Điều chỉnh chiều cao của video */
+            object-fit: cover; /* Đảm bảo toàn bộ video được hiển thị mà không bị cắt bớt */
+            z-index: -1;
+        }
+
+        /* Định kiểu cho nội dung để đè lên video */
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        /* Định kiểu cho footer */
+        footer {
+            position: fixed;
+            z-index: 1;
+            background-color: #f8f9fa;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        @media (max-width: 1024px) {
+            .video-background {
+                display: none;
+            }
+        }
+    </style>
+<body>
+    
+    {% include "Components/navbar_not_login.html" %}
+
+    <!-- Video nền -->
+    <video class="video-background" autoplay muted loop>
+        <source src='/static/videoBG/PTIT.mp4' type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="content">
+        <h1 class="display-4 text-center my-5">Login</h1>
+        <div class="container">
+            <div class="row row-cols-sm-1 row-cols-lg-3 container">
+                <div class="col-12">
+                </div>
+                <div class="col-12">
+                    <div>
+                        {% for message in messages %}
+                        <h5 class="text-danger">{{message}}</h5>
+                        {% endfor %}
+                    </div>
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label visually-hidden">Username</label>
+                            <input type="text" name="username" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="exampleInputPassword1" class="form-label visually-hidden">Password</label>
+                            <input type="password" name="password" class="form-control" id="exampleInputPassword1" placeholder="Password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                            <label class="form-check-label" for="exampleCheck1">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-5">Login</button>
+                        <p class="my-4"> You forgot password? <b><a href="{%  url "reset_password" %}" style="color:red"> Reset now</a></b></p>
+                    </form>
+                    <p class="my-4">Not a member yet? <b><a href="{% url 'register' %}" style="color:red">Register</a></b></p>
+                </div>
+                <div class="col-12">
+                </div>
+            </div>
+        </div>
+    </div>
+    <<br><br><br><br>
+    {% comment %} {% include "Components/footer.html" %} {% endcomment %}
+    <footer class="py-3 my-4">
+        <p class="text-center text-body-secondary">© 2024, D22-PTIT</p>
+    </footer>
+    <script src="/static/cssQuan/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
